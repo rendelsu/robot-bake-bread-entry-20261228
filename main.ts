@@ -6,8 +6,11 @@ import { fileURLToPath } from "node:url";
 
 process.umask(0o022);
 
+const entryFileName = "entry.png";
 const here = dirname(fileURLToPath(import.meta.url));
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const destinationDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-mkdirSync(outputDir, { recursive: true, mode: 0o755 });
-copyFileSync(join(here, "entry.png"), join(outputDir, "entry.png"));
+// Ensure the destination exists with world-readable permissions, then
+// copy the committed image there unchanged.
+mkdirSync(destinationDir, { recursive: true, mode: 0o755 });
+copyFileSync(join(here, entryFileName), join(destinationDir, entryFileName));
